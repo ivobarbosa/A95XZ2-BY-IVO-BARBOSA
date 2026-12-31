@@ -18,7 +18,8 @@ and `openssl`, on Linux or WSL. Run them with `python3 -I <tool>.py` (each file 
 ## Version numbers
 Each firmware has an **internal build number** (integer, always increasing: `version=` in `/system/etc/a95xz2-release`,
 `"version"` in the manifest, `from` in deltas) and a **public name** (`name=` / `"name"`, e.g. `1.0`) shown to users.
-Public **1.0** is internal build **10**, **1.1** is **11**; `build_v5.py` … `build_v11.py` are the steps that produced them.
+Public **1.0** is internal build **10**, **1.1** is **11**; `build_v5.py` … `build_v11.py` are the steps that produced them
+(`build_v12.py` prepares **1.2**, not released yet).
 App versions work the same way: `versionCode` always increases, `versionName` is the public name.
 
 ## How a release is built (recipe)
@@ -35,6 +36,11 @@ App versions work the same way: `versionCode` always increases, `versionName` is
 5. **Manifest**: `python3 -I mkmanifest.py manifest-src.json ../updates` writes and signs `updates/updates.json(.sig)`
    (push it **after** the Release files exist). Then delete the previous Release — only the latest is kept.
 
+**Third-party apps through the Updater (e.g. SmartTube):** add an entry to `apps` in `manifest-src.json` with the
+author's official release URL, the same APK as `file`, and `package` / `versionCode` / `versionName` exactly as printed by
+`aapt2 dump badging <apk>`. No firmware change is needed: the Updater offers it to boxes where that package is installed
+with a lower `versionCode`, and Android refuses it if the signature differs from the installed app.
+
 ## Tools
 | Tool | Purpose |
 |---|---|
@@ -43,11 +49,11 @@ App versions work the same way: `versionCode` always increases, `versionName` is
 | `build_update.py` | Older same-size variant (legacy) |
 | `superinfo.py` | Read a sparse `super.img`, list dynamic partitions (LP metadata), unsparse |
 | `ext4r.py` | Minimal read-only ext4 reader (lookup, read file, list dirs) |
-| `build_v5.py` … `build_v11.py` | Build each version's `super` from the previous one (v5 also defines `apply.sh`) |
+| `build_v5.py` … `build_v12.py` | Build each version's `super` from the previous one (v5 also defines `apply.sh`) |
 | `mkdelta.py` | Block-level delta between any two versions, with simulation |
 | `mkmanifest.py` | Generate and sign `updates/updates.json` (RSA-SHA256) for the A95X Z2 Updater |
 | `mkhosts.py` | Ad/tracker blocking `hosts` from the AdAway + StevenBlack lists (`hosts-a95xz2` is the result) |
-| `vfdsrv-v7.sh` | Boot script installed as `/system/bin/vfdsrv`: front display clock (GPIO), first-boot setup, root for our apps |
+| `vfdsrv-v8.sh` (1.2; `vfdsrv-v7.sh` up to 1.1) | Boot script installed as `/system/bin/vfdsrv`: front display clock (GPIO), first-boot setup, root for our apps |
 | `rsce.py`, `mklogo1080.py`, `mklogo_v4.py` | Rockchip RSCE resource (DTB, boot logo) inside boot/recovery images |
 | `mkbootanim_v2.py` | Boot animation generator (pure Python) |
 | `mkotg_v3.py` | Patch the DTB so the OTG port works as host and device |

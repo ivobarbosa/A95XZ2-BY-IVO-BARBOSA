@@ -67,7 +67,7 @@ You need: a **USB A-to-A cable**, a Windows PC and **`A95XZ2-Flash-Tools-Windows
    - otherwise hold the reset button (inside the AV jack) while powering on, with the
      cable in the **USB 2.0 OTG port**.
 3. RKDevTool should show *"Found One LOADER Device"*.
-4. Go to **Upgrade Firmware → Firmware**, pick `update-a95xz2-a10-1.0.img`, click **Upgrade**
+4. Go to **Upgrade Firmware → Firmware**, pick `update-a95xz2-a10-1.1.img`, click **Upgrade**
    and wait for *"Download Firmware Success"*. Do not unplug anything while it runs.
 5. The first boot takes 3–5 minutes. Set up Wi-Fi with the remote.
 
